@@ -372,6 +372,10 @@ E2 is the primary bet. RANKCAL reuses the team's skills, not E2's artifacts, and
 - Guo et al. (2017). On Calibration of Modern Neural Networks. *ICML 2017*. arXiv:1706.04599.
 - Geifman & El-Yaniv (2017). Selective Classification for Deep Neural Networks. *NeurIPS 2017*. arXiv:1705.08500.
 - Wei et al. (2022). Finetuned Language Models Are Zero-Shot Learners. *ICLR 2022*. arXiv:2109.01652.
+- Yoshikawa & Okazaki (2023). Selective-LAMA: Selective Prediction for Confidence-Aware Evaluation of Language Models. *Findings of EACL 2023*, 2017–2028. [ACL Anthology](https://aclanthology.org/2023.findings-eacl.150/).
+- Huang et al. (2024). Uncertainty in Language Models: Assessment through Rank-Calibration. *EMNLP 2024*. [ACL Anthology](https://aclanthology.org/2024.emnlp-main.18/).
+
+**How the closest prior work relates.** Selective-LAMA supports evaluating confidence by the model's ability to filter incorrect predictions, and reports that token probability is not always the best confidence function. Rank-Calibration develops a broader ordering-based assessment for uncertainty measures and highlights limitations of AUROC and ECE, including dependence on model performance and sensitivity to binarizing quality. These papers make confidence-aware evaluation established prior work; RANKCAL's narrower contribution is the paired base-to-Instruct comparison on fixed multiple-choice items, asking whether the transition changes correctness ranking while reporting accuracy and calibration separately. The proposed AUROC result should therefore be framed as a focused estimand and operational benchmark, not as a new general metric for uncertainty ranking.
 
 ---
 
