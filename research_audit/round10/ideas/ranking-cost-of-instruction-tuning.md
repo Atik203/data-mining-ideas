@@ -173,6 +173,10 @@ The four groups are fixed before analysis. They exist because the pilot's 57-sub
 
 **Paired inference.** DeLong tests ΔAUROC = 0 while accounting for the same items; it ignores subject clustering, so the subject-stratified bootstrap resamples subjects, keeps their items, and recomputes 10,000 times.
 
+**Bootstrap unit and estimand.** The confirmatory population is the benchmark's 57 subjects, with items nested within subjects. For each bootstrap replicate, sample 57 subjects with replacement and include all sampled items (including repeated copies when a subject is drawn more than once); recompute both AUROCs and their paired difference on that replicate. Use percentile 95% and 90% intervals for the superiority and equivalence summaries, respectively. Do not resample individual items for the primary interval: that would treat within-subject observations as independent. Keep item-resampling results, if reported, explicitly labeled as a sensitivity analysis. DeLong remains the pre-specified item-level test; report the subject-bootstrap interval alongside it, and do not treat a disagreement as permission to select whichever result is favorable.
+
+**Bootstrap edge cases.** A replicate may contain only correct or only incorrect responses for one model, making AUROC undefined. Pre-register the handling rule: discard and redraw such a replicate, record the number redrawn, and stop to investigate if more than 1% of the 10,000 attempted replicates are invalid. Apply the same replicate draw and validity rule to both models so the ΔAUROC remains paired. This rule is fixed before the confirmatory outputs are inspected.
+
 **Equivalence and multiplicity.** TOST tests |Δ| ≥ .03 vs |Δ| < .03 with two one-sided .05 tests; the 90% CI must lie inside (-.03, +.03). Superiority is tested first; equivalence only if superiority is not significant. One primary contrast, pooled ΔAUROC; everything else is secondary or descriptive.
 
 ---
